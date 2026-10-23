@@ -105,7 +105,7 @@ func (a *App) resolveBrowserStartProfile(input browserStartInput) (*BrowserProfi
 	}
 
 	fingerprintExpectedArgs := a.fingerprintCheckExpectedArgsForRunningProfile(profile, input.ExtraLaunchArgs)
-	resolvedStartURLs := a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, input.StartURLs)
+	resolvedStartURLs := a.resolveInstanceHomeStartURLs(profile, a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, input.StartURLs))
 	if err := a.openBrowserTabForRunningProfile(profile, input.ExtraLaunchArgs, resolvedStartURLs); err != nil {
 		startErr := fmt.Errorf("实例已在运行，但新标签打开失败：%w", err)
 		log.Error("运行中实例新标签打开失败",
@@ -142,8 +142,9 @@ func (a *App) prepareBrowserStartPlan(input browserStartInput, profile *BrowserP
 	totalReadyTimeout := time.Duration(maxStartAttempts) * startReadyTimeout
 	restoreLastSession := profileRestoreLastSession(profile, a.config)
 	fingerprintExpectedArgs := combineFingerprintExpectedArgs(fingerprintLaunchArgs, sanitizedProfileLaunchArgs, sanitizedExtraLaunchArgs)
-	defaultStartURLs := a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, mergeStartURLs(browserDefaultStartURLs(a.config), bookmarkStartURLs(bookmarks)))
-	startURLs := a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, input.StartURLs)
+	defaultStartURLs := defaultStartURLsWithInstanceHome(input, browserDefaultStartURLs(a.config), bookmarkStartURLs(bookmarks))
+	defaultStartURLs = a.resolveInstanceHomeStartURLs(profile, a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, defaultStartURLs))
+	startURLs := a.resolveInstanceHomeStartURLs(profile, a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, input.StartURLs))
 	launchTargets, deferredStartTargets, deferredStartNewTabs := buildBrowserLaunchTargets(
 		startURLs,
 		defaultStartURLs,
@@ -203,6 +204,14 @@ func (a *App) prepareBrowserStartPlan(input browserStartInput, profile *BrowserP
 		maxStartAttempts:     maxStartAttempts,
 		totalReadyTimeout:    totalReadyTimeout,
 	}, nil
+}
+
+func defaultStartURLsWithInstanceHome(input browserStartInput, configuredURLs, bookmarkURLs []string) []string {
+	startURLs := mergeStartURLs(configuredURLs, bookmarkURLs)
+	if len(input.StartURLs) > 0 || input.SkipDefaultStartURLs {
+		return startURLs
+	}
+	return mergeStartURLs([]string{instanceHomeURL}, startURLs)
 }
 
 func joinBrowserStartExtensionWarnings(warnings []error) string {
@@ -297,7 +306,7 @@ func (a *App) prepareBrowserLaunchContext(input browserStartInput, profile *Brow
 			return nil, nil, nil, "", "", errBrowserStartHandledByRecoveredRuntime
 		}
 		fingerprintExpectedArgs := a.fingerprintCheckExpectedArgsForRunningProfile(profile, input.ExtraLaunchArgs)
-		resolvedStartURLs := a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, input.StartURLs)
+		resolvedStartURLs := a.resolveInstanceHomeStartURLs(profile, a.resolveFingerprintCheckStartURLsForExpectedArgsAndProfile(profile.ProfileId, fingerprintExpectedArgs, profile, input.StartURLs))
 		if err := a.openBrowserTabForRunningProfile(profile, input.ExtraLaunchArgs, resolvedStartURLs); err != nil {
 			startErr := fmt.Errorf("实例已在运行，但新标签打开失败：%w", err)
 			profile.LastError = startErr.Error()

@@ -54,6 +54,14 @@ export async function openBrowserFingerprintCheck(profileId: string): Promise<Br
   return startBrowserInstance(profileId)
 }
 
+export async function openBrowserInstanceHome(profileId: string): Promise<BrowserProfile | null> {
+  const bindings: any = await getBindings()
+  if (bindings?.BrowserInstanceOpenHome) {
+    return (await bindings.BrowserInstanceOpenHome(profileId)) || null
+  }
+  throw new Error('当前版本尚不支持实例主页，请更新应用后重试')
+}
+
 export async function stopBrowserInstance(profileId: string): Promise<BrowserProfile | null> {
   const bindings: any = await getBindings()
   if (bindings?.BrowserInstanceStop) {

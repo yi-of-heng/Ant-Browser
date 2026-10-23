@@ -362,6 +362,10 @@ export function BrowserInstanceOpenFingerprintCheck(arg1) {
   return window['go']['main']['App']['BrowserInstanceOpenFingerprintCheck'](arg1);
 }
 
+export function BrowserInstanceOpenHome(arg1) {
+  return window['go']['main']['App']['BrowserInstanceOpenHome'](arg1);
+}
+
 export function BrowserInstanceOpenUrl(arg1, arg2) {
   return window['go']['main']['App']['BrowserInstanceOpenUrl'](arg1, arg2);
 }

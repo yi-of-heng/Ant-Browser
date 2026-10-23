@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { Copy, Download, FolderOpen, Key, Loader2, LocateFixed, MoreHorizontal, Play, Puzzle, Repeat2, RotateCcw, Settings, Square, Trash2, Wifi } from 'lucide-react'
+import { Copy, Download, FolderOpen, Home, Key, Loader2, LocateFixed, MoreHorizontal, Play, Puzzle, Repeat2, RotateCcw, Settings, Square, Trash2, Wifi } from 'lucide-react'
 
 import { Badge, Button, Card, Table } from '../../../shared/components'
 import type { TableColumn } from '../../../shared/components/Table'
@@ -81,6 +81,7 @@ interface BrowserProfilesPanelProps {
   onRefreshProfiles: () => void
   onStart: (profileId: string) => void
   onFocus: (profileId: string) => void
+  onOpenHome: (profileId: string) => void
   onStop: (profileId: string) => void
   onRestart: (profileId: string) => void
   onOpenKeywords: (profile: BrowserProfile) => void
@@ -197,6 +198,7 @@ function ProfileMoreActions({
   onToggle,
   onClose,
   onRestart,
+  onOpenHome,
   onOpenKeywords,
   onOpenExtensions,
   onOpenDataDir,
@@ -207,6 +209,7 @@ function ProfileMoreActions({
   onToggle: () => void
   onClose: () => void
   onRestart: () => void
+  onOpenHome: () => void
   onOpenKeywords: () => void
   onOpenExtensions: () => void
   onOpenDataDir: () => void
@@ -222,7 +225,7 @@ function ProfileMoreActions({
       const rect = triggerRef.current?.getBoundingClientRect()
       if (!rect) return
       const menuWidth = 128
-      const menuHeight = 208
+      const menuHeight = 244
       const gap = 8
       const left = Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8))
       const belowTop = rect.bottom + gap
@@ -285,6 +288,14 @@ function ProfileMoreActions({
           <button
             type="button"
             className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-text-primary)]"
+            onClick={() => runAndClose(onOpenHome)}
+          >
+            <Home className="w-3.5 h-3.5" />
+            实例主页
+          </button>
+          <button
+            type="button"
+            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-text-primary)]"
             onClick={() => runAndClose(onOpenKeywords)}
           >
             <Key className="w-3.5 h-3.5" />
@@ -334,6 +345,7 @@ function BrowserProfileCard({
   onRefreshProfiles,
   onStart,
   onFocus,
+  onOpenHome,
   onStop,
   onRestart,
   onOpenKeywords,
@@ -354,6 +366,7 @@ function BrowserProfileCard({
   onRefreshProfiles: () => void
   onStart: (profileId: string) => void
   onFocus: (profileId: string) => void
+  onOpenHome: (profileId: string) => void
   onStop: (profileId: string) => void
   onRestart: (profileId: string) => void
   onOpenKeywords: (profile: BrowserProfile) => void
@@ -400,6 +413,7 @@ function BrowserProfileCard({
           {profile.running ? (
             <>
               <Button size="sm" onClick={() => onFocus(profile.profileId)} title={`定位窗口：${profile.profileName}`} disabled={isBusy}><LocateFixed className="w-4 h-4 mr-1.5" />定位窗口</Button>
+              <Button size="sm" variant="ghost" onClick={() => onOpenHome(profile.profileId)} title={`打开实例主页：${profile.profileName}`} disabled={isBusy}><Home className="w-4 h-4 mr-1.5" />主页</Button>
               <Button size="sm" variant="secondary" onClick={() => onStop(profile.profileId)} title={isStopping ? '停止中' : '停止'} loading={isStopping}>
                 {!isStopping && <Square className="w-4 h-4 mr-1.5" />}
                 {isStopping ? '停止中' : '停止'}
@@ -474,6 +488,7 @@ export function BrowserProfilesPanel({
   onRefreshProfiles,
   onStart,
   onFocus,
+  onOpenHome,
   onStop,
   onRestart,
   onOpenKeywords,
@@ -616,6 +631,7 @@ export function BrowserProfilesPanel({
               onToggle={() => setOpenMoreProfileId(isMoreOpen ? null : record.profileId)}
               onClose={() => setOpenMoreProfileId(null)}
               onRestart={() => onRestart(record.profileId)}
+              onOpenHome={() => onOpenHome(record.profileId)}
               onOpenKeywords={() => onOpenKeywords(record)}
               onOpenExtensions={() => onOpenExtensions(record)}
               onOpenDataDir={() => onOpenDataDir(record)}
@@ -658,6 +674,7 @@ export function BrowserProfilesPanel({
                 onRefreshProfiles={onRefreshProfiles}
                 onStart={onStart}
                 onFocus={onFocus}
+                onOpenHome={onOpenHome}
                 onStop={onStop}
                 onRestart={onRestart}
                 onOpenKeywords={onOpenKeywords}

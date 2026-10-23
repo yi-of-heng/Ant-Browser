@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.ipify.org https://ipwho.is https://api.ipapi.is">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>[{{.Code}}] {{.Name}} · Ant Browser</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f4f7fb; --paper:#fff; --ink:#142238; --muted:#64748b; --line:#e2e8f0; --blue:#1859c9; --soft:#edf4ff; --ok:#087f62; --bad:#b34132; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 80% -15%, #d9eaff 0, transparent 40%),var(--bg); color:var(--ink); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .wrap { width:min(1080px,calc(100% - 40px)); margin:0 auto; padding:36px 0 48px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:36px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800; letter-spacing:.06em; color:var(--blue); text-transform:uppercase; }
+    .brandmark { width:31px; height:31px; border-radius:9px; display:grid; place-items:center; color:#fff; background:var(--blue); font-size:17px; }
+    .top-note { color:var(--muted); font-size:12px; }
+    .hero { display:grid; grid-template-columns:1fr auto; align-items:end; gap:25px; margin-bottom:24px; }
+    .eyebrow { margin:0 0 6px; color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(29px,4vw,44px); line-height:1.16; letter-spacing:-.035em; overflow-wrap:anywhere; }
+    .sub { margin:12px 0 0; color:var(--muted); }
+    .code { display:inline-flex; align-items:center; gap:8px; padding:11px 15px; border:1px solid #b9d4ff; border-radius:12px; background:var(--soft); color:var(--blue); white-space:nowrap; font-size:13px; font-weight:800; }
+    .code strong { font-size:19px; letter-spacing:.1em; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr); gap:16px; }
+    .panel { min-width:0; border:1px solid var(--line); background:var(--paper); border-radius:19px; box-shadow:0 12px 35px rgba(30,55,88,.04); }
+    .ip-panel { padding:26px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    h2 { margin:0; font-size:16px; letter-spacing:-.01em; }
+    button { font:inherit; cursor:pointer; }
+    .refresh { padding:7px 12px; border:1px solid var(--line); border-radius:9px; background:var(--paper); color:var(--ink); font-size:12px; font-weight:700; }
+    .refresh:hover { border-color:#9bbcec; color:var(--blue); }
+    .refresh:disabled { cursor:wait; opacity:.6; }
+    .ip { margin:22px 0 6px; font-size:clamp(28px,4.5vw,48px); font-weight:800; line-height:1.1; letter-spacing:-.04em; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+    .location { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:700; }
+    .dot { width:9px; height:9px; border-radius:100%; background:#e7ae29; flex:none; }
+    .dot.ok { background:var(--ok); }
+    .dot.bad { background:var(--bad); }
+    .meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:25px; padding-top:20px; border-top:1px solid var(--line); }
+    .label { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.035em; }
+    .value { margin-top:4px; font-size:13px; font-weight:700; overflow-wrap:anywhere; }
+    .details { padding:22px 24px; }
+    .detail { display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+    .detail:last-child { border:0; }
+    .detail .value { margin:0; }
+    .secondary { grid-column:1/-1; padding:21px 25px; }
+    .runtime { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; }
+    .runtime .value { font-weight:600; }
+    .ua { grid-column:1/-1; }
+    .ua .value { font-size:12px; font-weight:500; color:var(--muted); }
+    .foot { display:flex; justify-content:space-between; gap:18px; margin-top:20px; color:var(--muted); font-size:11px; }
+    @media(max-width:760px) { .wrap{width:min(100% - 24px,580px);padding-top:20px}.top{margin-bottom:25px}.hero,.grid{display:block}.code{margin:20px 0 0}.panel{margin-bottom:14px}.meta,.runtime{grid-template-columns:repeat(2,minmax(0,1fr))}.secondary{padding:20px}.foot{display:block}.foot span{display:block;margin-bottom:6px} }
+    @media(prefers-color-scheme:dark) { :root{--bg:#0e1728;--paper:#14243a;--ink:#edf4ff;--muted:#a8bad0;--line:#29405c;--blue:#84b7ff;--soft:#193657;} body{background:radial-gradient(circle at 80% -15%,#19385e 0,transparent 40%),var(--bg)}.code{border-color:#325a8b}.refresh:hover{border-color:#5d92d5} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><div class="brand"><span class="brandmark">A</span> Ant Browser</div><div class="top-note">本地实例资料页 · 仅此浏览器可见</div></div>
+    <div class="hero">
+      <div><p class="eyebrow">Browser profile</p><h1>{{.Name}}</h1><p class="sub">这是该实例的专属主页。通过标签页标题和图标识别当前浏览器。</p></div>
+      <div class="code"><span>识别码</span><strong>{{.Code}}</strong></div>
+    </div>
+    <div class="grid">
+      <section class="panel ip-panel" aria-labelledby="ip-heading">
+        <div class="section-head"><h2 id="ip-heading">当前出口网络</h2><button id="refresh" class="refresh" type="button">重新检测</button></div>
+        <div id="ip" class="ip">检测中…</div>
+        <div class="location"><span id="status-dot" class="dot"></span><span id="location">正在查询 IPv4 与归属地</span></div>
+        <div class="meta">
+          <div><div class="label">IP 类型</div><div class="value" id="ip-type">—</div></div>
+          <div><div class="label">运营商 / ASN</div><div class="value" id="isp">—</div></div>
+          <div><div class="label">更新时间</div><div class="value" id="checked-at">—</div></div>
+        </div>
+      </section>
+      <section class="panel details" aria-labelledby="details-heading">
+        <h2 id="details-heading">实例资料</h2>
+        <div class="detail"><div class="label">实例名称</div><div class="value">{{.Name}}</div></div>
+        <div class="detail"><div class="label">代理绑定</div><div class="value">{{.ProxyLabel}}</div></div>
+        {{if .ProxyNode}}<div class="detail"><div class="label">节点地址</div><div class="value">{{.ProxyNode}}</div></div>{{end}}
+        <div class="detail"><div class="label">浏览器内核</div><div class="value">{{.CoreLabel}}</div></div>
+        <div class="detail"><div class="label">实例 ID</div><div class="value">{{.ProfileID}}</div></div>
+        {{if .Tags}}<div class="detail"><div class="label">标签</div><div class="value">{{.Tags}}</div></div>{{end}}
+      </section>
+      <section class="panel secondary" aria-labelledby="runtime-heading">
+        <h2 id="runtime-heading">当前浏览器环境</h2>
+        <div class="runtime">
+          <div><div class="label">浏览器语言</div><div class="value" id="language">—</div></div>
+          <div><div class="label">浏览器时区</div><div class="value" id="timezone">—</div></div>
+          <div><div class="label">屏幕尺寸</div><div class="value" id="screen">—</div></div>
+          <div class="ua"><div class="label">User-Agent</div><div class="value" id="user-agent">—</div></div>
+        </div>
+      </section>
+    </div>
+    <div class="foot"><span>IP 与地理位置由外部查询服务估算，可能与网站识别结果不同；代理名称为本地配置值。</span><span>每 3 分钟自动刷新 · 可手动重新检测</span></div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const byId = id => document.getElementById(id);
+      const show = (id, value) => { byId(id).textContent = value || '—'; };
+      const controllerTimeout = 8000;
+      async function getJSON(url) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), controllerTimeout);
+        try {
+          const response = await fetch(url, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return await response.json();
+        } finally { clearTimeout(timer); }
+      }
+      function normalizeGeo(raw, source) {
+        if (!raw || raw.success === false || raw.error) throw new Error('归属地查询失败');
+        const location = raw.location || raw;
+        const connection = raw.connection || {};
+        const asn = raw.asn || {};
+        return {
+          ip: String(raw.ip || ''),
+          country: String(location.country || raw.country || ''),
+          region: String(location.region || location.state || raw.region || ''),
+          city: String(location.city || raw.city || ''),
+          isp: String(connection.isp || (typeof asn === 'string' ? asn : asn.org || asn.name || '') || raw.company?.name || ''),
+          source
+        };
+      }
+      async function geoForIP(ip) {
+        const query = ip ? encodeURIComponent(ip) : '';
+        try { return normalizeGeo(await getJSON('https://api.ipapi.is/' + (query ? '?q=' + query : '')), 'ipapi.is'); }
+        catch (_) { return normalizeGeo(await getJSON('https://ipwho.is/' + query), 'ipwho.is'); }
+      }
+      let checking = false;
+      async function checkIP() {
+        if (checking) return;
+        checking = true;
+        byId('refresh').disabled = true;
+        show('location', '正在查询 IPv4 与归属地');
+        byId('status-dot').className = 'dot';
+        try {
+          let ipv4 = '';
+          try {
+            const ipResult = await getJSON('https://api.ipify.org?format=json');
+            if (typeof ipResult.ip === 'string' && /^\d{1,3}(?:\.\d{1,3}){3}$/.test(ipResult.ip)) ipv4 = ipResult.ip;
+          } catch (_) { /* The geo providers can still report the visible IP. */ }
+          let geo = null;
+          try { geo = await geoForIP(ipv4); } catch (_) { /* Keep the verified IPv4 if geolocation is unavailable. */ }
+          const ip = ipv4 || (geo && geo.ip) || '';
+          if (!ip) throw new Error('出口 IP 查询失败，请检查网络或代理');
+          show('ip', ip);
+          show('ip-type', ip.includes(':') ? 'IPv6' : 'IPv4');
+          show('location', geo && geo.country ? [geo.country, geo.region, geo.city].filter(Boolean).join(' · ') : '归属地暂不可用');
+          show('isp', geo && geo.isp);
+          show('checked-at', new Date().toLocaleTimeString());
+          byId('status-dot').className = 'dot ok';
+        } catch (error) {
+          show('ip', '暂不可用');
+          show('location', error.message || '查询失败');
+          show('ip-type', '—'); show('isp', '—');
+          byId('status-dot').className = 'dot bad';
+        } finally {
+          checking = false;
+          byId('refresh').disabled = false;
+        }
+      }
+      show('language', navigator.language || '—');
+      show('timezone', Intl.DateTimeFormat().resolvedOptions().timeZone || '—');
+      show('screen', screen.width + ' × ' + screen.height);
+      show('user-agent', navigator.userAgent || '—');
+      byId('refresh').addEventListener('click', checkIP);
+      checkIP();
+      setInterval(checkIP, 3 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>

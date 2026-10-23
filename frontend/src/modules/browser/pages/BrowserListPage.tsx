@@ -21,6 +21,7 @@ import {
   deleteBrowserProfile,
   exportBrowserProfilePackage,
   focusBrowserInstance,
+  openBrowserInstanceHome,
   fetchBrowserProfileTrash,
   importBrowserProfilePackageWithOptions,
   prepareBrowserProfilePackageImport,
@@ -366,6 +367,15 @@ export function BrowserListPage() {
     }
   }
 
+  const handleOpenHome = async (profileId: string) => {
+    try {
+      await openBrowserInstanceHome(profileId)
+      await focusBrowserInstance(profileId)
+    } catch (error: any) {
+      toast.error(error?.message || '打开实例主页失败')
+    }
+  }
+
   const executeProfileImport = async (zipPath: string, actions: BrowserProfilePackageImportAction[], confirmConflict = false) => {
     if (!zipPath.trim()) {
       setProfileImportPreview(null)
@@ -629,6 +639,7 @@ export function BrowserListPage() {
         onRefreshProfiles={() => { void loadProfiles() }}
         onStart={(profileId) => { void handleStart(profileId) }}
         onFocus={(profileId) => { void handleFocusProfile(profileId) }}
+        onOpenHome={(profileId) => { void handleOpenHome(profileId) }}
         onStop={(profileId) => { void handleStop(profileId) }}
         onRestart={(profileId) => { void handleRestart(profileId) }}
         onOpenKeywords={openKwModal}

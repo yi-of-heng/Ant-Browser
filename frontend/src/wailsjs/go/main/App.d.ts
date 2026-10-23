@@ -190,6 +190,8 @@ export function BrowserInstanceFocus(arg1:string):Promise<boolean>;
 
 export function BrowserInstanceOpenFingerprintCheck(arg1:string):Promise<browser.Profile>;
 
+export function BrowserInstanceOpenHome(arg1:string):Promise<browser.Profile>;
+
 export function BrowserInstanceOpenUrl(arg1:string,arg2:string):Promise<boolean>;
 
 export function BrowserInstanceRestart(arg1:string):Promise<browser.Profile>;

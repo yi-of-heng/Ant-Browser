@@ -82,6 +82,10 @@ func (a *App) BrowserInstanceOpenUrl(profileId string, targetUrl string) (bool, 
 	a.browserMgr.Mutex.Unlock()
 	fingerprintExpectedArgs := a.fingerprintCheckExpectedArgsFromProfile(snapshot)
 	normalizedTargetURL = a.resolveFingerprintCheckStartURLForExpectedArgsAndProfile(snapshot.ProfileId, fingerprintExpectedArgs, snapshot, normalizedTargetURL)
+	resolvedHomeURLs := a.resolveInstanceHomeStartURLs(snapshot, []string{normalizedTargetURL})
+	if len(resolvedHomeURLs) > 0 {
+		normalizedTargetURL = resolvedHomeURLs[0]
+	}
 
 	if snapshot.DebugReady && snapshot.DebugPort > 0 {
 		if err := createBrowserStartTarget(snapshot.DebugPort, normalizedTargetURL); err == nil {
