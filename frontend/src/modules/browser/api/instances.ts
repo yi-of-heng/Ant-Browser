@@ -69,6 +69,17 @@ export async function stopBrowserInstance(profileId: string): Promise<BrowserPro
   return nextProfiles.find((item) => item.profileId === profileId) || null
 }
 
+export async function focusBrowserInstance(profileId: string): Promise<boolean> {
+  const bindings: any = await getBindings()
+  if (bindings?.BrowserInstanceFocus) {
+    return (await bindings.BrowserInstanceFocus(profileId)) === true
+  }
+  if (getMockProfiles().some((item) => item.profileId === profileId && item.running)) {
+    return true
+  }
+  throw new Error('当前版本尚不支持定位窗口，请更新应用后重试')
+}
+
 export async function restartBrowserInstance(profileId: string): Promise<BrowserProfile | null> {
   const bindings: any = await getBindings()
   if (bindings?.BrowserInstanceRestart) {

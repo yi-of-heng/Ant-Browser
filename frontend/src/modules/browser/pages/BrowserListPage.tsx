@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+import { LocateFixed } from 'lucide-react'
 import { toast } from '../../../shared/components'
 import type { BrowserProfile, BrowserProfileCopyOptions, BrowserProfilePackageImportAction, BrowserProfilePackageImportPreview, BrowserProxy } from '../types'
 import { BrowserCoreEditorModal, BrowserListHeader, BrowserListSettingsModal } from '../components/BrowserListLayout'
@@ -19,6 +20,7 @@ import {
   copyBrowserProfile,
   deleteBrowserProfile,
   exportBrowserProfilePackage,
+  focusBrowserInstance,
   fetchBrowserProfileTrash,
   importBrowserProfilePackageWithOptions,
   prepareBrowserProfilePackageImport,
@@ -355,6 +357,15 @@ export function BrowserListPage() {
     }
   }
 
+  const handleFocusProfile = async (profileId: string) => {
+    try {
+      await focusBrowserInstance(profileId)
+    } catch (error: any) {
+      toast.error(error?.message || '定位浏览器窗口失败')
+      void loadProfiles({ silent: true })
+    }
+  }
+
   const executeProfileImport = async (zipPath: string, actions: BrowserProfilePackageImportAction[], confirmConflict = false) => {
     if (!zipPath.trim()) {
       setProfileImportPreview(null)
@@ -567,6 +578,25 @@ export function BrowserListPage() {
         onViewModeChange={setViewMode}
       />
 
+      {profiles.some((profile) => profile.running) && (
+        <section className="flex max-h-36 flex-wrap items-center gap-2 overflow-y-auto rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-surface)] px-3 py-2" aria-label="运行中实例快捷切换">
+          <span className="mr-1 text-xs font-semibold text-[var(--color-text-muted)]">运行中窗口</span>
+          {profiles.filter((profile) => profile.running).map((profile) => (
+            <button
+              key={profile.profileId}
+              type="button"
+              onClick={() => { void handleFocusProfile(profile.profileId) }}
+              title={`定位窗口：${profile.profileName} (${profile.profileId})`}
+              className="inline-flex max-w-[220px] items-center gap-1.5 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-muted)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+            >
+              <LocateFixed className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{profile.profileName}</span>
+              <span className="shrink-0 text-[var(--color-text-muted)]">{profile.profileId.slice(-4)}</span>
+            </button>
+          ))}
+        </section>
+      )}
+
       {/* 批量操作工具栏 */}
       <BatchToolbar
         selectedCount={selectedIds.size}
@@ -598,6 +628,7 @@ export function BrowserListPage() {
         onDeselectAll={handleDeselectAll}
         onRefreshProfiles={() => { void loadProfiles() }}
         onStart={(profileId) => { void handleStart(profileId) }}
+        onFocus={(profileId) => { void handleFocusProfile(profileId) }}
         onStop={(profileId) => { void handleStop(profileId) }}
         onRestart={(profileId) => { void handleRestart(profileId) }}
         onOpenKeywords={openKwModal}

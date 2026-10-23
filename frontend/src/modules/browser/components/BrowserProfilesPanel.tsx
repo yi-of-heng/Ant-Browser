@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { Copy, Download, FolderOpen, Key, Loader2, MoreHorizontal, Play, Puzzle, Repeat2, RotateCcw, Settings, Square, Trash2, Wifi } from 'lucide-react'
+import { Copy, Download, FolderOpen, Key, Loader2, LocateFixed, MoreHorizontal, Play, Puzzle, Repeat2, RotateCcw, Settings, Square, Trash2, Wifi } from 'lucide-react'
 
 import { Badge, Button, Card, Table } from '../../../shared/components'
 import type { TableColumn } from '../../../shared/components/Table'
@@ -80,6 +80,7 @@ interface BrowserProfilesPanelProps {
   onDeselectAll: () => void
   onRefreshProfiles: () => void
   onStart: (profileId: string) => void
+  onFocus: (profileId: string) => void
   onStop: (profileId: string) => void
   onRestart: (profileId: string) => void
   onOpenKeywords: (profile: BrowserProfile) => void
@@ -332,6 +333,7 @@ function BrowserProfileCard({
   onToggleSelect,
   onRefreshProfiles,
   onStart,
+  onFocus,
   onStop,
   onRestart,
   onOpenKeywords,
@@ -351,6 +353,7 @@ function BrowserProfileCard({
   onToggleSelect: (profileId: string) => void
   onRefreshProfiles: () => void
   onStart: (profileId: string) => void
+  onFocus: (profileId: string) => void
   onStop: (profileId: string) => void
   onRestart: (profileId: string) => void
   onOpenKeywords: (profile: BrowserProfile) => void
@@ -395,10 +398,13 @@ function BrowserProfileCard({
 
         <div className="flex items-center gap-1 flex-wrap">
           {profile.running ? (
-            <Button size="sm" variant="secondary" onClick={() => onStop(profile.profileId)} title={isStopping ? '停止中' : '停止'} loading={isStopping}>
-              {!isStopping && <Square className="w-4 h-4 mr-1.5" />}
-              {isStopping ? '停止中' : '停止'}
-            </Button>
+            <>
+              <Button size="sm" onClick={() => onFocus(profile.profileId)} title={`定位窗口：${profile.profileName}`} disabled={isBusy}><LocateFixed className="w-4 h-4 mr-1.5" />定位窗口</Button>
+              <Button size="sm" variant="secondary" onClick={() => onStop(profile.profileId)} title={isStopping ? '停止中' : '停止'} loading={isStopping}>
+                {!isStopping && <Square className="w-4 h-4 mr-1.5" />}
+                {isStopping ? '停止中' : '停止'}
+              </Button>
+            </>
           ) : (
             <Button size="sm" onClick={() => onStart(profile.profileId)} title={isStarting ? '启动中' : '启动'} loading={isStarting}>
               {!isStarting && <Play className="w-4 h-4 fill-current mr-1.5" />}
@@ -467,6 +473,7 @@ export function BrowserProfilesPanel({
   onDeselectAll,
   onRefreshProfiles,
   onStart,
+  onFocus,
   onStop,
   onRestart,
   onOpenKeywords,
@@ -590,9 +597,12 @@ export function BrowserProfilesPanel({
         return (
           <div className="flex justify-end gap-1.5 whitespace-nowrap">
             {record.running ? (
-              <Button size="sm" variant="secondary" onClick={() => onStop(record.profileId)} title="停止" loading={isStopping}>
-                {!isStopping && <Square className="w-3.5 h-3.5" />}
-              </Button>
+              <>
+                <Button size="sm" onClick={() => onFocus(record.profileId)} title={`定位窗口：${record.profileName}`} disabled={isBusy}><LocateFixed className="w-3.5 h-3.5" /></Button>
+                <Button size="sm" variant="secondary" onClick={() => onStop(record.profileId)} title="停止" loading={isStopping}>
+                  {!isStopping && <Square className="w-3.5 h-3.5" />}
+                </Button>
+              </>
             ) : (
               <Button size="sm" onClick={() => onStart(record.profileId)} title="启动" loading={isStarting}>
                 {!isStarting && <Play className="w-3.5 h-3.5 fill-current" />}
@@ -647,6 +657,7 @@ export function BrowserProfilesPanel({
                 onToggleSelect={onToggleSelect}
                 onRefreshProfiles={onRefreshProfiles}
                 onStart={onStart}
+                onFocus={onFocus}
                 onStop={onStop}
                 onRestart={onRestart}
                 onOpenKeywords={onOpenKeywords}

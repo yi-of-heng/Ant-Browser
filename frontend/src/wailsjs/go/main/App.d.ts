@@ -186,6 +186,8 @@ export function BrowserGetCookies(arg1:string):Promise<Array<backend.CookieInfo>
 
 export function BrowserInstanceGetTabs(arg1:string):Promise<Array<browser.Tab>>;
 
+export function BrowserInstanceFocus(arg1:string):Promise<boolean>;
+
 export function BrowserInstanceOpenFingerprintCheck(arg1:string):Promise<browser.Profile>;
 
 export function BrowserInstanceOpenUrl(arg1:string,arg2:string):Promise<boolean>;

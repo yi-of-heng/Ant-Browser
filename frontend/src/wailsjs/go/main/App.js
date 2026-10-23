@@ -354,6 +354,10 @@ export function BrowserInstanceGetTabs(arg1) {
   return window['go']['main']['App']['BrowserInstanceGetTabs'](arg1);
 }
 
+export function BrowserInstanceFocus(arg1) {
+  return window['go']['main']['App']['BrowserInstanceFocus'](arg1);
+}
+
 export function BrowserInstanceOpenFingerprintCheck(arg1) {
   return window['go']['main']['App']['BrowserInstanceOpenFingerprintCheck'](arg1);
 }
