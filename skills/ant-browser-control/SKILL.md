@@ -6,8 +6,14 @@ description: Use when an agent needs to inspect, invoke, extend, or troubleshoot
 # Ant Browser Control
 
 Use Ant Browser as the browser/profile execution layer and keep orchestration in
-the caller. Read `references/api-surface.md` when a task involves API, CLI, or
+the caller. Read [`references/api-surface.md`](references/api-surface.md) when a task involves API, CLI, or
 MCP capability discovery.
+
+## Execution interfaces
+
+- **Antigravity MCP Server**: `ant-browser` (configured in `~/.gemini/config/mcp_config.json`, running `build/ant-mcp`)
+- **CLI Utility**: `antctl` (available in PATH via `~/.local/bin/antctl`)
+- **Direct HTTP**: Local Launch API at `http://127.0.0.1:19876` (auth header: `X-Ant-Api-Key: $ANT_BROWSER_API_KEY`)
 
 ## Non-negotiable architecture
 
@@ -34,6 +40,11 @@ antctl automation scripts list
 
 For MCP, call `tools/list`; the operation names should match the shared
 catalog in `backend/internal/controlops`.
+
+## Fast instance lookup & CDP connection
+
+- **`launchCode` / `profileName` resolution**: `get_instance`, `start_instance`, and `stop_instance` require the UUID `profileId`. When the user provides a short `launchCode` (e.g. `5FDNP0`) or `profileName` (e.g. an email address), call `list_instances` (or `antctl profiles list`) first to match `launchCode` / `profileName` and retrieve its `profileId` and `debugPort`.
+- **Direct CDP connection**: Each running Ant Browser instance uses a dynamic `debugPort` (when `running: true` and `debugReady: true`). Do **not** use `chrome-devtools-mcp` (which is hardcoded to port `9222`). Instead, query `http://127.0.0.1:<debugPort>/json/list` to get target `webSocketDebuggerUrl`s and connect directly via CDP WebSocket or Playwright CDP.
 
 ## Profile replacement workflow
 
