@@ -259,6 +259,32 @@ var migrations = []migration{
 			`UPDATE browser_extensions SET default_install = 0`,
 		},
 	},
+	{
+		version: 18,
+		desc:    "添加谷歌账号管理表",
+		stmts: []string{
+			`CREATE TABLE IF NOT EXISTS google_accounts (
+				account_id       TEXT PRIMARY KEY,
+				email            TEXT NOT NULL UNIQUE,
+				password         TEXT NOT NULL DEFAULT '',
+				totp_secret      TEXT NOT NULL DEFAULT '',
+				recovery_email   TEXT NOT NULL DEFAULT '',
+				status           TEXT NOT NULL DEFAULT 'untested',
+				status_reason    TEXT NOT NULL DEFAULT '',
+				profile_id       TEXT NOT NULL DEFAULT '',
+				proxy_id         TEXT NOT NULL DEFAULT '',
+				last_ip          TEXT NOT NULL DEFAULT '',
+				last_checked_at  TEXT NOT NULL DEFAULT '',
+				last_login_at    TEXT NOT NULL DEFAULT '',
+				notes            TEXT NOT NULL DEFAULT '',
+				tags             TEXT NOT NULL DEFAULT '[]',
+				created_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				updated_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_google_accounts_status ON google_accounts(status)`,
+			`CREATE INDEX IF NOT EXISTS idx_google_accounts_profile_id ON google_accounts(profile_id)`,
+		},
+	},
 	// ── 新版本在此追加，格式：
 	// {
 	//     version: 4,

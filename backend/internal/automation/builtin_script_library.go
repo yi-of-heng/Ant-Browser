@@ -18,6 +18,8 @@ const (
 	LianjiaWHHomeStep1ScriptID  = "lianjia-wh-home-step1"
 	LianjiaWHCookiePrepareID    = "lianjia-wh-cookie-prepare"
 	BeikeHousePriceExtractID    = "beike-house-price-extract"
+	GoogleAccountLoginScriptID  = "google-account-login"
+	GoogleAccountCheckScriptID  = "google-account-check"
 	builtinScriptLibraryRoot    = "demo-library"
 )
 
@@ -29,6 +31,8 @@ var builtinScriptLibraryPackageDirs = map[string]string{
 	LianjiaWHHomeStep1ScriptID:  builtinScriptLibraryRoot + "/" + LianjiaWHHomeStep1ScriptID,
 	LianjiaWHCookiePrepareID:    builtinScriptLibraryRoot + "/" + LianjiaWHCookiePrepareID,
 	BeikeHousePriceExtractID:    builtinScriptLibraryRoot + "/" + BeikeHousePriceExtractID,
+	GoogleAccountLoginScriptID:  builtinScriptLibraryRoot + "/" + GoogleAccountLoginScriptID,
+	GoogleAccountCheckScriptID:  builtinScriptLibraryRoot + "/" + GoogleAccountCheckScriptID,
 }
 
 var builtinScriptLibraryDefaultOrder = []string{
@@ -39,6 +43,8 @@ var builtinScriptLibraryDefaultOrder = []string{
 	LianjiaWHHomeStep1ScriptID,
 	LianjiaWHCookiePrepareID,
 	BeikeHousePriceExtractID,
+	GoogleAccountLoginScriptID,
+	GoogleAccountCheckScriptID,
 }
 
 //go:embed demo-library

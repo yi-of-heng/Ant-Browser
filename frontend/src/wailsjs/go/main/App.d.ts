@@ -403,3 +403,23 @@ export function UpdateGroup(arg1:string,arg2:browser.GroupInput):Promise<browser
 export function ValidateProxyConfig(arg1:string,arg2:string):Promise<backend.ProxyValidationResult>;
 
 export function WaitInstanceDebugReady(arg1:string,arg2:number,arg3:time.Duration):Promise<browser.Profile>;
+
+export function GoogleAccountGetState():Promise<Record<string, any>>;
+
+export function GoogleAccountImport(arg1:string,arg2:string):Promise<Record<string, any>>;
+
+export function GoogleAccountImportFromFile(arg1:string):Promise<Record<string, any>>;
+
+export function GoogleAccountSave(arg1:Record<string, any>):Promise<Record<string, any>>;
+
+export function GoogleAccountDelete(arg1:Array<string>):Promise<number>;
+
+export function GoogleAccountExport(arg1:string,arg2:string):Promise<string>;
+
+export function GoogleAccountBindProfile(arg1:string,arg2:string):Promise<Record<string, any>>;
+
+export function GoogleAccountStartBatchCheck(arg1:Array<string>):Promise<Record<string, any>>;
+
+export function GoogleAccountStartLogin(arg1:Array<string>,arg2:string,arg3:number):Promise<Record<string, any>>;
+
+export function GoogleAccountStopTask():Promise<Record<string, any>>;

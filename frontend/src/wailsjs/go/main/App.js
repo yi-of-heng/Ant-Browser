@@ -789,3 +789,43 @@ export function ValidateProxyConfig(arg1, arg2) {
 export function WaitInstanceDebugReady(arg1, arg2, arg3) {
   return window['go']['main']['App']['WaitInstanceDebugReady'](arg1, arg2, arg3);
 }
+
+export function GoogleAccountGetState() {
+  return window['go']['main']['App']['GoogleAccountGetState']();
+}
+
+export function GoogleAccountImport(arg1, arg2) {
+  return window['go']['main']['App']['GoogleAccountImport'](arg1, arg2);
+}
+
+export function GoogleAccountImportFromFile(arg1) {
+  return window['go']['main']['App']['GoogleAccountImportFromFile'](arg1);
+}
+
+export function GoogleAccountSave(arg1) {
+  return window['go']['main']['App']['GoogleAccountSave'](arg1);
+}
+
+export function GoogleAccountDelete(arg1) {
+  return window['go']['main']['App']['GoogleAccountDelete'](arg1);
+}
+
+export function GoogleAccountExport(arg1, arg2) {
+  return window['go']['main']['App']['GoogleAccountExport'](arg1, arg2);
+}
+
+export function GoogleAccountBindProfile(arg1, arg2) {
+  return window['go']['main']['App']['GoogleAccountBindProfile'](arg1, arg2);
+}
+
+export function GoogleAccountStartBatchCheck(arg1) {
+  return window['go']['main']['App']['GoogleAccountStartBatchCheck'](arg1);
+}
+
+export function GoogleAccountStartLogin(arg1, arg2, arg3) {
+  return window['go']['main']['App']['GoogleAccountStartLogin'](arg1, arg2, arg3);
+}
+
+export function GoogleAccountStopTask() {
+  return window['go']['main']['App']['GoogleAccountStopTask']();
+}

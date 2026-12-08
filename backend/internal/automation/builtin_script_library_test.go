@@ -7,8 +7,8 @@ func TestDefaultScriptBundles(t *testing.T) {
 	if err != nil {
 		t.Fatalf("DefaultScriptBundles returned error: %v", err)
 	}
-	if len(bundles) != 7 {
-		t.Fatalf("expected seven default script bundles, got %d", len(bundles))
+	if len(bundles) != 9 {
+		t.Fatalf("expected nine default script bundles, got %d", len(bundles))
 	}
 
 	expected := []struct {
@@ -58,6 +58,18 @@ func TestDefaultScriptBundles(t *testing.T) {
 			name:      "贝壳二手房价格提取",
 			uri:       "repo://backend/internal/automation/demo-library/beike-house-price-extract",
 			publicAPI: "",
+		},
+		{
+			id:        GoogleAccountLoginScriptID,
+			name:      "谷歌账号全自动登录 (邮箱|密码|TOTP)",
+			uri:       "repo://backend/internal/automation/demo-library/google-account-login",
+			publicAPI: "google/account-login",
+		},
+		{
+			id:        GoogleAccountCheckScriptID,
+			name:      "谷歌账号低价值筛查 (单号测活)",
+			uri:       "repo://backend/internal/automation/demo-library/google-account-check",
+			publicAPI: "google/account-check",
 		},
 	}
 

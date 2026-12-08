@@ -284,7 +284,7 @@ func DefaultConfig() *Config {
 		Browser: BrowserConfig{
 			UserDataRoot:           "data",
 			DefaultFingerprintArgs: defaultFingerprintArgsForOS(goruntime.GOOS),
-			DefaultLaunchArgs:      []string{"--disable-sync", "--no-first-run"},
+			DefaultLaunchArgs:      []string{"--disable-sync", "--no-first-run", "--disable-quic"},
 			DefaultStartURLs:       DefaultBrowserStartURLs(),
 			LightStartEnabled:      boolPtr(true),
 			RestoreLastSession:     false,

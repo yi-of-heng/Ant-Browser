@@ -77,6 +77,10 @@ const AutomationScriptDetailPage = lazyNamed(
   () => import("../modules/browser/pages/AutomationScriptDetailPage"),
   "AutomationScriptDetailPage",
 );
+const GoogleAccountsPage = lazyNamed(
+  () => import("../modules/browser/pages/GoogleAccountsPage"),
+  "GoogleAccountsPage",
+);
 
 export function AppRoutes() {
   return (
@@ -89,6 +93,7 @@ export function AppRoutes() {
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="/browser/list" element={<BrowserListPage />} />
+      <Route path="/browser/google-accounts" element={<GoogleAccountsPage />} />
       <Route path="/browser/detail/:id" element={<BrowserDetailPage />} />
       <Route path="/browser/edit/:id" element={<BrowserEditPage />} />
       <Route path="/browser/copy/:id" element={<BrowserCopyPage />} />
